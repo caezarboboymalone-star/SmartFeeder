@@ -1,0 +1,44 @@
+{
+  "schema_version": "2.0",
+  "exact_required_features": [
+    "feeding_period",
+    "sensor_state_at_decision",
+    "recent_missed_rate_7d",
+    "hours_since_last_completed_feeding"
+  ],
+  "target_classes": {
+    "0": "NO_BACKUP_NEEDED",
+    "1": "BACKUP_NEEDED"
+  },
+  "fields": {
+    "feeding_period": {
+      "type": "string",
+      "allowed": [
+        "Morning",
+        "Noon",
+        "Afternoon"
+      ]
+    },
+    "sensor_state_at_decision": {
+      "type": "string",
+      "allowed": [
+        "FEED_DETECTED",
+        "NO_FEED"
+      ]
+    },
+    "recent_missed_rate_7d": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "hours_since_last_completed_feeding": {
+      "type": "number",
+      "minimum": 0.0
+    }
+  },
+  "prediction_output": [
+    "BACKUP_NEEDED",
+    "NO_BACKUP_NEEDED"
+  ],
+  "physical_sensor_warning": "NO_FEED is an availability/safety state, not evidence that backup feeding is unnecessary. The dataset currently labels all NO_FEED rows as class 0."
+}

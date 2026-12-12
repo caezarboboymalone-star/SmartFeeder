@@ -1,0 +1,20 @@
+{
+    "model_name": "SmartFeeder Backup Feeding Prediction",
+    "algorithm": "Logistic Regression",
+    "threshold": 0.5275338001154959,
+    "target": "backup_needed",
+    "features": [
+        "day_index",
+        "day_of_week",
+        "feeding_period",
+        "scheduled_hour",
+        "chicken_count",
+        "recent_failure_rate",
+        "machine_online_before_schedule",
+        "wifi_available_before_schedule"
+    ],
+    "dataset_records": 1200,
+    "data_type": "SYNTHETIC_SIMULATED",
+    "sklearn_version": "1.6.1",
+    "deployment_status": "PRELIMINARY - NOT PRODUCTION READY"
+}

@@ -1,0 +1,439 @@
+{
+  "candidate_name": "SmartFeeder Owner-Feeding Backup Recommendation Candidate v2",
+  "data_provenance": "SYNTHETIC SIMULATED DATA - NOT REAL FARM DATA",
+  "dataset_path": "datasets\\smartfeeder_owner_feeding_dataset_v2.csv",
+  "dataset_sha256": "e149d23a80f61b73d520cefcc719023e1ba7fc1426b27877014ac5b737f99119",
+  "all_rows": 21000,
+  "eligible_rows": 3460,
+  "class_counts": {
+    "0": 2686,
+    "1": 774
+  },
+  "scenario_split_counts": {
+    "train": 140,
+    "validation": 30,
+    "test": 30
+  },
+  "eligible_rows_by_split": {
+    "train": 2420,
+    "validation": 545,
+    "test": 495
+  },
+  "class_counts_by_split": {
+    "train": {
+      "0": 1869,
+      "1": 551
+    },
+    "validation": {
+      "0": 429,
+      "1": 116
+    },
+    "test": {
+      "0": 388,
+      "1": 107
+    }
+  },
+  "features": [
+    "feeding_period",
+    "sensor_state_at_decision",
+    "recent_missed_rate_7d",
+    "hours_since_last_completed_feeding"
+  ],
+  "excluded_model_fields": [
+    "record_id",
+    "data_provenance",
+    "scenario_id",
+    "scenario_split",
+    "scenario_day_index",
+    "period_index",
+    "expected_owner_feeding_at",
+    "manual_feeding_status",
+    "manual_feeding_completion_at",
+    "grace_deadline_at",
+    "missed_feeding_eligible",
+    "ai_decision_at",
+    "sensor_reading_at",
+    "backup_recommended",
+    "history_window_missed_flags",
+    "last_successful_manual_feeding_at"
+  ],
+  "preprocessing": {
+    "categorical": "OneHotEncoder(handle_unknown='ignore')",
+    "numeric": "Passthrough; decision tree does not require scaling",
+    "fit_partition": "Training scenarios only",
+    "order": [
+      "feeding_period",
+      "sensor_state_at_decision",
+      "recent_missed_rate_7d",
+      "hours_since_last_completed_feeding"
+    ]
+  },
+  "algorithm": "DecisionTreeClassifier",
+  "selected_parameters": {
+    "max_depth": 3,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced"
+  },
+  "selection": {
+    "partition": "validation scenarios only",
+    "objective": "Maximize BACKUP_NEEDED F2 (beta=2), subject to precision >= 0.50 when feasible",
+    "minimum_precision_guard": 0.5,
+    "threshold": 0.8357430317483977,
+    "candidate_grid": [
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 3,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 5,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 5,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 5,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced"
+      },
+      {
+        "max_depth": null,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced"
+      }
+    ]
+  },
+  "baseline": {
+    "method": "Always predict the majority label in training eligible rows",
+    "training_majority_label": 0
+  },
+  "validation_candidate": {
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix_rows_true_columns_predicted": [
+      [
+        428,
+        1
+      ],
+      [
+        0,
+        116
+      ]
+    ],
+    "accuracy": 0.998165137614679,
+    "precision_backup_needed": 0.9914529914529915,
+    "recall_backup_needed": 1.0,
+    "f1_backup_needed": 0.9957081545064378,
+    "balanced_accuracy": 0.9988344988344988,
+    "per_class": {
+      "NO_BACKUP_NEEDED": {
+        "precision": 1.0,
+        "recall": 0.9976689976689976,
+        "f1_score": 0.9988331388564761,
+        "support": 429
+      },
+      "BACKUP_NEEDED": {
+        "precision": 0.9914529914529915,
+        "recall": 1.0,
+        "f1_score": 0.9957081545064378,
+        "support": 116
+      }
+    },
+    "false_positives": 1,
+    "false_negatives": 0,
+    "true_negatives": 428,
+    "true_positives": 116
+  },
+  "validation_baseline": {
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix_rows_true_columns_predicted": [
+      [
+        429,
+        0
+      ],
+      [
+        116,
+        0
+      ]
+    ],
+    "accuracy": 0.7871559633027523,
+    "precision_backup_needed": 0.0,
+    "recall_backup_needed": 0.0,
+    "f1_backup_needed": 0.0,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "NO_BACKUP_NEEDED": {
+        "precision": 0.7871559633027523,
+        "recall": 1.0,
+        "f1_score": 0.8809034907597536,
+        "support": 429
+      },
+      "BACKUP_NEEDED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 116
+      }
+    },
+    "false_positives": 0,
+    "false_negatives": 116,
+    "true_negatives": 429,
+    "true_positives": 0
+  },
+  "test_candidate": {
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix_rows_true_columns_predicted": [
+      [
+        388,
+        0
+      ],
+      [
+        0,
+        107
+      ]
+    ],
+    "accuracy": 1.0,
+    "precision_backup_needed": 1.0,
+    "recall_backup_needed": 1.0,
+    "f1_backup_needed": 1.0,
+    "balanced_accuracy": 1.0,
+    "per_class": {
+      "NO_BACKUP_NEEDED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 388
+      },
+      "BACKUP_NEEDED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 107
+      }
+    },
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 388,
+    "true_positives": 107
+  },
+  "test_baseline": {
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix_rows_true_columns_predicted": [
+      [
+        388,
+        0
+      ],
+      [
+        107,
+        0
+      ]
+    ],
+    "accuracy": 0.7838383838383839,
+    "precision_backup_needed": 0.0,
+    "recall_backup_needed": 0.0,
+    "f1_backup_needed": 0.0,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "NO_BACKUP_NEEDED": {
+        "precision": 0.7838383838383839,
+        "recall": 1.0,
+        "f1_score": 0.8788221970554927,
+        "support": 388
+      },
+      "BACKUP_NEEDED": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "support": 107
+      }
+    },
+    "false_positives": 0,
+    "false_negatives": 107,
+    "true_negatives": 388,
+    "true_positives": 0
+  },
+  "test_sensor_stratified_candidate": {
+    "FEED_DETECTED": {
+      "confusion_matrix_labels": [
+        0,
+        1
+      ],
+      "confusion_matrix_rows_true_columns_predicted": [
+        [
+          232,
+          0
+        ],
+        [
+          0,
+          107
+        ]
+      ],
+      "accuracy": 1.0,
+      "precision_backup_needed": 1.0,
+      "recall_backup_needed": 1.0,
+      "f1_backup_needed": 1.0,
+      "balanced_accuracy": 1.0,
+      "per_class": {
+        "NO_BACKUP_NEEDED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 232
+        },
+        "BACKUP_NEEDED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 107
+        }
+      },
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 232,
+      "true_positives": 107
+    },
+    "NO_FEED": {
+      "confusion_matrix_labels": [
+        0,
+        1
+      ],
+      "confusion_matrix_rows_true_columns_predicted": [
+        [
+          156,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "accuracy": 1.0,
+      "precision_backup_needed": 0.0,
+      "recall_backup_needed": 0.0,
+      "f1_backup_needed": 0.0,
+      "balanced_accuracy": 1.0,
+      "per_class": {
+        "NO_BACKUP_NEEDED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1_score": 1.0,
+          "support": 156
+        },
+        "BACKUP_NEEDED": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "support": 0
+        }
+      },
+      "false_positives": 0,
+      "false_negatives": 0,
+      "true_negatives": 156,
+      "true_positives": 0
+    }
+  },
+  "target_by_sensor_state": {
+    "FEED_DETECTED": {
+      "0": 1680,
+      "1": 774
+    },
+    "NO_FEED": {
+      "0": 1006,
+      "1": 0
+    }
+  },
+  "sensor_label_limitation": "The synthetic v2 policy assigns label 0 to every NO_FEED row. This does not establish that feed unavailability means backup is unnecessary; it reflects a declared safety-oriented labeling assumption and may cause sensor-state shortcut learning.",
+  "label_names": {
+    "0": "NO_BACKUP_NEEDED",
+    "1": "BACKUP_NEEDED"
+  },
+  "automatic_backup_feeding_enabled": false,
+  "servo_activation_enabled": false,
+  "production_integrated": false,
+  "limitations": [
+    "All periods, manual completions, sensor states, and labels are simulated assumptions, not real farm or ESP32 data.",
+    "Metrics measure recovery of the deterministic synthetic label policy only.",
+    "Every NO_FEED example is labeled NO_BACKUP_NEEDED by the dataset policy; this does not establish real-world need or safety.",
+    "This candidate is research-only and must not issue feeding commands or activate a servo."
+  ]
+}

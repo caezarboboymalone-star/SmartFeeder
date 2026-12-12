@@ -1,0 +1,134 @@
+{
+  "trained_at_utc": "2026-12-02T04:11:28.750501+00:00",
+  "dataset_sha256": "e149d23a80f61b73d520cefcc719023e1ba7fc1426b27877014ac5b737f99119",
+  "training_script_sha256": "1a55dae561e3d051542509ecae242f8699eea4dfd4cf64a8cee8db03f4690dab",
+  "dataset_generator_seed": 20261205,
+  "scenario_split_method": "Preassigned scenario_id groups; 140 train, 30 validation, 30 test; no row-level split",
+  "scenario_counts": {
+    "train": 140,
+    "validation": 30,
+    "test": 30
+  },
+  "eligible_row_counts": {
+    "train": 2420,
+    "validation": 545,
+    "test": 495
+  },
+  "model_seed": 20261206,
+  "candidate_grid": [
+    {
+      "max_depth": 3,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 3,
+      "min_samples_leaf": 10,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 3,
+      "min_samples_leaf": 20,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 4,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 4,
+      "min_samples_leaf": 10,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 4,
+      "min_samples_leaf": 20,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 5,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 5,
+      "min_samples_leaf": 10,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 5,
+      "min_samples_leaf": 20,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 6,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 6,
+      "min_samples_leaf": 10,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 6,
+      "min_samples_leaf": 20,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 8,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 8,
+      "min_samples_leaf": 10,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": 8,
+      "min_samples_leaf": 20,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": null,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": null,
+      "min_samples_leaf": 10,
+      "class_weight": "balanced"
+    },
+    {
+      "max_depth": null,
+      "min_samples_leaf": 20,
+      "class_weight": "balanced"
+    }
+  ],
+  "selected_parameters": {
+    "max_depth": 3,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced"
+  },
+  "selected_threshold": 0.8357430317483977,
+  "threshold_selection_objective": "Maximize BACKUP_NEEDED F2 (beta=2), subject to precision >= 0.50 when feasible",
+  "majority_baseline_training_label": 0,
+  "software": {
+    "python": "3.13.17",
+    "scikit_learn": "1.6.1",
+    "numpy": "2.5.5",
+    "joblib": "1.4.2"
+  },
+  "v1_artifact_sha256_before_training": {
+    "smartfeeder_backup_model.joblib": "efa93a48a2a077fd204b142d09a66d117a9e18a4b258d7deba00fd1fc7bbedfb",
+    "smartfeeder_model_info.json": "01d86b276a005943fecfc4aa74c785147d5836d8e707b4a015d1e0ffa20bed93",
+    "smartfeeder_backup_model_candidate_synthetic_v1.joblib": "3ba77f1ece72fa85095378c58c60578bd0a648582cf291660ad93ada5c57852d",
+    "smartfeeder_candidate_synthetic_v1_metadata.json": "602e687b25c7f0ab6146f118a1db58195a4207ffb0654a4643f32190f324a350",
+    "smartfeeder_candidate_synthetic_v1_evaluation.json": "6090ed5633db5ef10c2fa32376b5e3261235ec82f22d33bc8823214fb481d4b0",
+    "smartfeeder_candidate_synthetic_v1_evaluation.md": "c5b482730525abb31106cfd60699da7927eda465789ca74d07d801d5877debd3",
+    "datasets/smartfeeder_missed_feeding_synthetic_v1.csv": "b9c02441478c9b5a1e33ef635fd7e5179e0bf20fa904dd4b8142c3901d8c9bca",
+    "datasets/generate_synthetic_smartfeeder_dataset.py": "ae1fe9d2aa4113b387dd4053b332e95af4134e8f6bac96a882e6b12e186feeed"
+  }
+}

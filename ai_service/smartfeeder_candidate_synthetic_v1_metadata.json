@@ -1,0 +1,97 @@
+{
+  "candidate_name": "SmartFeeder Synthetic Backup Recommendation Candidate v1",
+  "artifact_type": "isolated research candidate; not production-ready",
+  "model_file": "smartfeeder_backup_model_candidate_synthetic_v1.joblib",
+  "metadata_file": "smartfeeder_candidate_synthetic_v1_metadata.json",
+  "training_dataset": "datasets\\smartfeeder_missed_feeding_synthetic_v1.csv",
+  "training_dataset_sha256": "b9c02441478c9b5a1e33ef635fd7e5179e0bf20fa904dd4b8142c3901d8c9bca",
+  "data_provenance": "SYNTHETIC SIMULATED DATA — NOT REAL FARM DATA",
+  "target": "backup_recommended",
+  "features": [
+    "feeding_period",
+    "sensor_state_at_decision",
+    "recent_missed_rate_7d",
+    "hours_since_last_completed_feeding"
+  ],
+  "threshold": 0.5,
+  "selected_model_by_validation": "Logistic Regression",
+  "split_class_counts": {
+    "train": {
+      "total": 840,
+      "0": 438,
+      "1": 402
+    },
+    "validation": {
+      "total": 180,
+      "0": 94,
+      "1": 86
+    },
+    "test": {
+      "total": 180,
+      "0": 94,
+      "1": 86
+    }
+  },
+  "candidate_configuration": {
+    "algorithm": "Logistic Regression",
+    "C": 1.0,
+    "class_weight": null,
+    "max_iter": 1000,
+    "random_state": 42,
+    "solver": "liblinear"
+  },
+  "preprocessing": {
+    "categorical": "OneHotEncoder(handle_unknown='ignore')",
+    "numeric": "StandardScaler",
+    "fit_partition": "training only, through sklearn Pipeline"
+  },
+  "validation_metrics": {
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix_rows_true_columns_predicted": [
+      [
+        75,
+        19
+      ],
+      [
+        25,
+        61
+      ]
+    ],
+    "accuracy": 0.7555555555555555,
+    "precision": 0.7625,
+    "recall": 0.7093023255813954,
+    "f1_score": 0.7349397590361446,
+    "balanced_accuracy": 0.7535873330034637
+  },
+  "test_metrics": {
+    "confusion_matrix_labels": [
+      0,
+      1
+    ],
+    "confusion_matrix_rows_true_columns_predicted": [
+      [
+        78,
+        16
+      ],
+      [
+        28,
+        58
+      ]
+    ],
+    "accuracy": 0.7555555555555555,
+    "precision": 0.7837837837837838,
+    "recall": 0.6744186046511628,
+    "f1_score": 0.725,
+    "balanced_accuracy": 0.752102919346858
+  },
+  "automatic_backup_feeding_enabled": false,
+  "limitations": [
+    "All features and labels are synthetic and generated from documented assumptions.",
+    "The seven-day missed-rate feature and consecutive-miss sequence are sampled independently, so rows are not coherent chronological histories.",
+    "Metrics measure recovery of the simulated label process only; they do not establish real-world performance.",
+    "The candidate is not integrated and must not issue automatic backup feeding commands."
+  ]
+}
